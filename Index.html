@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drudi Advocacia | Dra. Vanessa Drudi</title>
+    <meta name="description" content="Escritório de advocacia em Mongaguá. Especialista em Direito Civil, Família e Trabalhista. Consulta Processual e Atendimento Personalizado.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================
+           VARIÁVEIS (Design System - Law Firm Premium)
+           ========================================= */
+        :root {
+            /* Paleta Baseada no Cartão Taggo */
+            --navy-primary: #1B263B;  /* Azul Profundo (Autoridade) */
+            --gold-custom: #997925;   /* Dourado Sóbrio/Oliva */
+            --gold-light: #F4EBD0;    /* Creme Suave */
+            --text-dark: #1F2937;
+            --text-light: #4B5563;
+            --white: #FFFFFF;
+            
+            /* Tipografia */
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Lato', sans-serif;
+            
+            /* Layout */
+            --container-max: 1140px;
+            --header-height: 90px;
+            --border-radius: 6px;
+        }
+
+        /* =========================================
+           RESET & GLOBAL
+           ========================================= */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-light);
+            line-height: 1.7;
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            color: var(--navy-primary);
+            line-height: 1.3;
+        }
+
+        a { text-decoration: none; transition: 0.3s ease; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+
+        .container {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-padding { padding: 100px 0; }
+        
+        /* Botões */
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .btn-gold {
+            background-color: var(--gold-custom);
+            color: #fff;
+        }
+
+        .btn-gold:hover {
+            background-color: var(--navy-primary);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border-color: var(--gold-custom);
+            color: var(--gold-custom);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--gold-custom);
+            color: #fff;
+        }
+
+        /* Títulos */
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 { font-size: 2.5rem; margin-bottom: 15px; }
+        
+        .divider {
+            width: 70px;
+            height: 3px;
+            background-color: var(--gold-custom);
+            margin: 0 auto;
+        }
+
+        /* =========================================
+           HEADER
+           ========================================= */
+        header {
+            height: var(--header-height);
+            background-color: var(--white);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .brand {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--navy-primary);
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .brand span {
+            font-family: var(--font-body);
+            font-size: 0.7rem;
+            color: var(--gold-custom);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+        .nav-links { display: flex; gap: 30px; align-items: center; }
+
+        .nav-links a {
+            color: var(--navy-primary);
+            font-weight: 500;
+            font-size: 0.9rem;
+            position: relative;
+        }
+
+        .nav-links a:not(.btn-client)::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--gold-custom);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:not(.btn-client):hover::after { width: 100%; }
+
+        /* Botão Área do Cliente */
+        .btn-client {
+            background-color: var(--navy-primary);
+            color: var(--gold-custom) !important;
+            padding: 10px 20px;
+            border-radius: 4px;
+            border: 1px solid var(--navy-primary);
+            font-size: 0.8rem !important;
+        }
+
+        .btn-client:hover {
+            background-color: #fff;
+            color: var(--navy-primary) !important;
+        }
+
+        .mobile-toggle { display: none; font-size: 1.5rem; cursor: pointer; color: var(--navy-primary); }
+
+        /* =========================================
+           HERO SECTION
+           ========================================= */
+        .hero {
+            height: 90vh;
+            min-height: 600px;
+            background: linear-gradient(rgba(27, 38, 59, 0.9), rgba(27, 38, 59, 0.8)), 
+                        url('https://images.unsplash.com/photo-1589829085413-56de8ae18c73?q=80&w=1920&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            color: var(--white);
+            padding-top: var(--header-height);
+        }
+
+        .hero-content { max-width: 800px; }
+
+        .hero-subtitle {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--gold-custom);
+            margin-bottom: 20px;
+            display: block;
+            font-weight: 700;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: var(--white);
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            max-width: 600px;
+            font-weight: 300;
+        }
+
+        /* =========================================
+           SOBRE
+           ========================================= */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-img img {
+            border-radius: var(--border-radius);
+            box-shadow: 20px 20px 0 var(--gold-custom);
+        }
+
+        /* =========================================
+           SERVIÇOS
+           ========================================= */
+        .services { background-color: #F8F9FA; }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-top: 3px solid transparent;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .service-card:hover {
+            border-top-color: var(--gold-custom);
+            transform: translateY(-5px);
+        }
+
+        .icon-box {
+            font-size: 2rem;
+            color: var(--gold-custom);
+            margin-bottom: 20px;
+        }
+
+        /* =========================================
+           INSTAGRAM JURÍDICO
+           ========================================= */
+        .insta-section {
+            background-color: var(--white);
+            border-bottom: 1px solid #eee;
+        }
+
+        .insta-profile {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .profile-ring-container {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 20px;
+        }
+
+        .profile-img {
+            width: 100%; height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #fff;
+            position: relative;
+            z-index: 2;
+        }
+
+        .pulsing-ring {
+            position: absolute;
+            top: -5px; left: -5px; right: -5px; bottom: -5px;
+            border-radius: 50%;
+            border: 2px solid var(--gold-custom);
+            z-index: 1;
+            animation: pulse-gold 2s infinite;
+        }
+
+        @keyframes pulse-gold {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(1.2); opacity: 0; }
+        }
+
+        .insta-handle {
+            font-family: var(--font-body);
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--navy-primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .insta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .insta-item {
+            position: relative;
+            aspect-ratio: 1/1;
+            overflow: hidden;
+            background: #eee;
+        }
+
+        .insta-item img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .insta-item:hover img { transform: scale(1.05); }
+
+        .insta-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(27, 38, 59, 0.7);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .insta-item:hover .insta-overlay { opacity: 1; }
+
+        /* =========================================
+           CONTATO (Formulário)
+           ========================================= */
+        .contact { background-color: #F8F9FA; }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 50px;
+        }
+
+        .contact-card {
+            background: var(--navy-primary);
+            color: #fff;
+            padding: 40px;
+            border-radius: var(--border-radius);
+        }
+
+        .contact-card h4 { color: #fff; margin-bottom: 20px; }
+        .contact-card p { color: #ccc; margin-bottom: 15px; }
+        .contact-card strong { color: var(--gold-custom); }
+
+        .form-container {
+            background: var(--white);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .form-group { margin-bottom: 20px; }
+        
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--navy-primary);
+            margin-bottom: 5px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: var(--font-body);
+        }
+
+        .form-input:focus {
+            border-color: var(--gold-custom);
+            outline: none;
+        }
+
+        /* =========================================
+           FOOTER (AJUSTADO PARA MOBILE + LGPD)
+           ========================================= */
+        footer {
+            background-color: #111;
+            color: #888;
+            padding: 60px 0 120px; /* <--- AQUI ESTÁ O TRUQUE: 120px no final */
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .footer-socials {
+            margin: 20px 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .footer-socials a { color: #fff; font-size: 1.2rem; }
+        .footer-socials a:hover { color: var(--gold-custom); }
+
+        .eleva-credit {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 30px;
+            padding-top: 20px;
+            font-size: 0.75rem;
+        }
+        .eleva-credit a { color: var(--gold-custom); font-weight: 700; }
+
+        /* =========================================
+           RESPONSIVIDADE
+           ========================================= */
+        @media (max-width: 992px) {
+            .about-grid, .contact-wrapper { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.8rem; }
+            .mobile-toggle { display: block; }
+            
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: var(--header-height);
+                left: 0;
+                width: 100%;
+                background: #fff;
+                flex-direction: column;
+                padding: 30px;
+                box-shadow: 0 10px 10px rgba(0,0,0,0.05);
+            }
+            
+            .nav-links.active { display: flex; }
+            
+            /* Ajuste extra para footer no mobile, se precisar */
+            footer { padding-bottom: 150px; }
+        }
+        
+        /* =========================================
+   MARCA D'ÁGUA DE PRÉVIA (ELEVA DIGITAL)
+   ========================================= */
+.watermark-eleva-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 999999; /* Valor altíssimo para ficar acima de tudo, inclusive menu e LGPD */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none; /* O PULO DO GATO: Permite clicar no site através da marca */
+    user-select: none; /* Impede que o cliente selecione/copie o texto da marca */
+    overflow: hidden;
+}
+
+/* O Texto da Marca */
+.watermark-eleva-text {
+    font-size: 8vw; /* Tamanho gigante e responsivo */
+    font-weight: 900;
+    text-transform: uppercase;
+    color: rgba(0, 0, 0, 0.08); /* Preto com transparência bem alta (8%) */
+    transform: rotate(-30deg); /* Inclinação diagonal */
+    white-space: nowrap;
+    font-family: sans-serif; /* Fonte neutra para garantir que apareça */
+    text-shadow: 1px 1px 0px rgba(255,255,255,0.1); /* Leve contorno para destacar em fundos escuros */
+}
+
+    </style>
+</head>
+<body>
+<div class="watermark-eleva-overlay">
+    <div class="watermark-eleva-text">PRÉVIA DO SITE • ELEVA DIGITAL</div>
+</div>
+
+
+    <header>
+        <div class="container nav-wrapper">
+            <a href="#" class="brand">
+                DRUDI
+                <span>Advocacia</span>
+            </a>
+
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#perfil">A Advogada</a></li>
+                    <li><a href="#atuacao">Áreas de Atuação</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                    <li><a href="#" class="btn-client">🏛️ Consulta Processual</a></li>
+                </ul>
+            </nav>
+
+            <div class="mobile-toggle">☰</div>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container hero-content">
+            <span class="hero-subtitle">Compromisso & Ética</span>
+            <h1>Defendendo seus direitos com excelência.</h1>
+            <p>Drudi Advocacia: Assessoria jurídica especializada em Direito Civil, Família e Trabalhista. Atendimento humanizado em Mongaguá e região.</p>
+            <a href="#contato" class="btn btn-gold">Agendar Consulta</a>
+            <a href="#atuacao" class="btn btn-outline" style="margin-left: 10px; color: #fff; border-color: #fff;">Conhecer Áreas</a>
+        </div>
+    </section>
+
+    <section id="perfil" class="section-padding">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-img">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=800&auto=format&fit=crop" alt="Dra. Vanessa Drudi">
+                </div>
+                <div class="about-text">
+                    <div class="section-header" style="text-align: left; margin-bottom: 30px;">
+                        <h2>Dra. Vanessa Drudi</h2>
+                        <div class="divider" style="margin: 0;"></div>
+                    </div>
+                    <p>Com vasta experiência jurídica e atuação pautada na ética, a Dra. Vanessa Drudi lidera seu escritório com o compromisso de oferecer soluções ágeis e eficazes.</p>
+                    <p>Entendemos que cada processo envolve vidas e patrimônios. Por isso, oferecemos um atendimento transparente, onde o cliente tem total acesso ao andamento do seu caso através de nossa <strong>Consulta Processual Online</strong>.</p>
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Signature_sample.svg/1200px-Signature_sample.svg.png" alt="Assinatura" style="width: 150px; margin-top: 20px; opacity: 0.6;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="atuacao" class="section-padding services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Áreas de Atuação</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="icon-box">⚖️</div>
+                    <h4>Direito Civil</h4>
+                    <p>Contratos, indenizações e responsabilidade civil.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon-box">👨‍👩‍👧</div>
+                    <h4>Família e Sucessões</h4>
+                    <p>Divórcios, pensão, guarda e inventários.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon-box">💼</div>
+                    <h4>Direito Trabalhista</h4>
+                    <p>Defesa dos direitos do trabalhador e empresas.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon-box">🛡️</div>
+                    <h4>Consumidor</h4>
+                    <p>Ações contra abusos em relações de consumo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding insta-section">
+        <div class="container">
+            <div class="insta-profile">
+                <div class="profile-ring-container">
+                    <div class="pulsing-ring"></div>
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=200&auto=format&fit=crop" class="profile-img" alt="Perfil Insta">
+                </div>
+                <div class="insta-handle">
+                    @drudi.advocacia <span style="color: #3897f0; font-size: 0.9rem;">✔</span>
+                </div>
+                <p>Acompanhe nossos artigos e atualizações jurídicas.</p>
+                <a href="#" class="btn btn-outline" style="margin-top: 15px; border-radius: 50px; font-size: 0.8rem;">Seguir no Instagram</a>
+            </div>
+
+            <div class="insta-grid">
+                <a href="#" class="insta-item">
+                    <div class="insta-overlay">Ler Artigo</div>
+                    <img src="https://via.placeholder.com/400x400/1B263B/FFFFFF?text=Direito+de+Fam%C3%ADlia" alt="Post 1">
+                </a>
+                <a href="#" class="insta-item">
+                    <div class="insta-overlay">Ler Artigo</div>
+                    <img src="https://via.placeholder.com/400x400/997925/FFFFFF?text=Dúvidas+Trabalhistas" alt="Post 2">
+                </a>
+                <a href="#" class="insta-item">
+                    <div class="insta-overlay">Ler Artigo</div>
+                    <img src="https://via.placeholder.com/400x400/1B263B/FFFFFF?text=Divórcio" alt="Post 3">
+                </a>
+                <a href="#" class="insta-item">
+                    <div class="insta-overlay">Ler Artigo</div>
+                    <img src="https://via.placeholder.com/400x400/997925/FFFFFF?text=Consumidor" alt="Post 4">
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contato" class="section-padding contact">
+        <div class="container contact-wrapper">
+            
+            <div class="contact-card">
+                <h3>Entre em Contato</h3>
+                <p style="margin-top: 10px;">Estamos prontos para analisar o seu caso com total sigilo.</p>
+                <hr style="border-color: rgba(255,255,255,0.1); margin: 20px 0;">
+                
+                <h4>Mongaguá - SP</h4>
+                <p><strong>📍</strong> Av. Monteiro Lobato, 9950</p>
+                <p>Balneário Agenor de Campos</p>
+                
+                <p><strong>📞</strong> (11) 98065-2472</p>
+                <p><strong>📧</strong> contato@drudiadvocacia.com.br</p>
+
+                <div style="margin-top: 30px;">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3643.568345789073!2d-46.62678952465934!3d-24.096238678438493!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce279619c0a6ad%3A0x6a10065275e7a906!2sAv.%20S%C3%A3o%20Paulo%2C%201852%20-%20Centro%2C%20Mongagu%C3%A1%20-%20SP%2C%2011730-000!5e0!3m2!1spt-BR!2sbr!4v1708044000000!5m2!1spt-BR!2sbr" 
+                        width="100%" height="200" style="border:0; border-radius: 4px;" allowfullscreen="" loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+
+            <div class="form-container">
+                <h3 style="margin-bottom: 20px; color: var(--navy-primary);">Análise de Caso</h3>
+                <form name="contato-advocacia" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+                    <p style="display: none;"><label>Robô? <input name="bot-field" /></label></p>
+                    
+                    <div class="form-group">
+                        <label>Nome Completo</label>
+                        <input type="text" name="nome" class="form-input" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>WhatsApp</label>
+                        <input type="tel" name="telefone" class="form-input" placeholder="(11) 99999-9999" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Área de Interesse</label>
+                        <select name="assunto" class="form-input">
+                            <option value="Trabalhista">Direito Trabalhista</option>
+                            <option value="Familia">Família / Divórcio</option>
+                            <option value="Civil">Civil / Contratos</option>
+                            <option value="Outros">Outros</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Breve relato do caso</label>
+                        <textarea name="mensagem" class="form-input" rows="4"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-gold" style="width: 100%; border: none;">Solicitar Atendimento</button>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <h3>DRUDI ADVOCACIA</h3>
+            <p style="margin-top: 10px;">Defendendo seus direitos com excelência.</p>
+            
+            <div class="footer-socials">
+                <a href="#">Instagram</a>
+                <a href="#">Facebook</a>
+                <a href="#">WhatsApp</a>
+            </div>
+            
+            <p style="font-size: 0.8rem; opacity: 0.6;">OAB/SP Inscrita sob nº XXX.XXX</p>
+            
+            <div class="eleva-credit">
+                Desenvolvido por <a href="https://elevadigital.site" target="_blank">Eleva Digital</a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="lgpd-banner" style="position: fixed; bottom: -100px; left: 0; width: 100%; background: #fff; padding: 20px; box-shadow: 0 -5px 20px rgba(0,0,0,0.1); transition: 0.5s; z-index: 9999; border-top: 3px solid var(--navy-primary);">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+            <p style="font-size: 0.9rem; margin: 0; color: var(--text-dark);">Este site utiliza cookies para garantir a melhor experiência. <a href="#" style="color: var(--navy-primary); font-weight: 700;">Política de Privacidade</a>.</p>
+            <button id="btn-lgpd" class="btn btn-gold" style="padding: 10px 20px; font-size: 0.8rem;">Concordo</button>
+        </div>
+    </div>
+
+    <script>
+        // Menu Mobile
+        const btnMobile = document.querySelector('.mobile-toggle');
+        const nav = document.querySelector('.nav-links');
+        btnMobile.addEventListener('click', () => {
+            nav.classList.toggle('active');
+            btnMobile.textContent = nav.classList.contains('active') ? '✕' : '☰';
+        });
+
+        // LGPD
+        const lgpdBanner = document.getElementById('lgpd-banner');
+        const btnLgpd = document.getElementById('btn-lgpd');
+        
+        if(!localStorage.getItem('lgpd_drudi')) {
+            setTimeout(() => { lgpdBanner.style.bottom = '0'; }, 1000);
+        }
+
+        btnLgpd.addEventListener('click', () => {
+            localStorage.setItem('lgpd_drudi', 'true');
+            lgpdBanner.style.bottom = '-100px';
+        });
+    </script>
+
+</body>
+</html>
